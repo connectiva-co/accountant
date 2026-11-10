@@ -77,7 +77,7 @@ export function computeKPIs(records: RadianRecord[]): FinancialKPIs {
     retencionesICA += reteICA;
     retencionesTotales += reteFuente + reteIVA + reteICA;
 
-    if (docType.includes('factura electrónica') || docType.includes('factura')) {
+    if (docType.includes('factura electrónica') || docType.includes('factura') || docType.includes('pos')) {
       if (grupo === 'emitido') {
         totalVentasBrutas += total;
         totalVentasBase += base;
@@ -151,7 +151,8 @@ export function filterRecords(records: RadianRecord[], category: string): Radian
     case 'compras':
       return records.filter(
         (r) =>
-          (r['Tipo de documento'] || '').toLowerCase().includes('factura') &&
+          ((r['Tipo de documento'] || '').toLowerCase().includes('factura') ||
+            (r['Tipo de documento'] || '').toLowerCase().includes('pos')) &&
           (r['Grupo'] || '').toLowerCase() === 'recibido'
       );
     case 'notas_credito':
